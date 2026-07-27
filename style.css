@@ -1,0 +1,3000 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+body {
+  background-color: #232931;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+}
+
+img,
+picture,
+video,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #00121b, #0a181d);
+  /* بک‌گراند گرادیانت */
+}
+
+#tsparticles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  /* مهم! باعث میشه ذرات همیشه پشت صفحه باشن */
+  top: 0;
+  left: 0;
+  z-index: 0;
+  /* پشت محتوا */
+  pointer-events: none;
+  /* ذرات مانع کلیک و اسکرول نمیشن */
+}
+
+:root {
+  --color1: #4ecca3;
+  --color2: #526d82;
+  --color3: rgba(238, 238, 238, 0.911);
+  --color4: #9db2bf;
+  --color5: #222222d5;
+  --color6: rgba(95, 95, 95, 0.3);
+  --color7: rgba(78, 78, 78, 0.814);
+}
+
+.navbar {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  /* وسط چین عمودی همه آیتم‌ها */
+  justify-content: space-between;
+  /* چپ و راست */
+  padding: 0 20px;
+  /* فاصله از چپ و راست */
+  position: relative;
+  /* همراه اسکرول حرکت کنه */
+  z-index: 1;
+  /* روی ذرات */
+  box-sizing: border-box;
+  /* شامل padding در عرض کل */
+  margin: 0;
+  /* حذف هر فاصله پیش‌فرض */
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* قسمت چپ */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* فاصله بین لوگو و متن */
+}
+
+/* لوگو */
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.namelogo {
+  font-size: 1rem;
+  color: var(--color3);
+  font-weight: normal;
+}
+
+/* قسمت وسط */
+.nav-ween {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  gap: 1rem;
+  /* فاصله بین آیتم‌ها */
+  padding: 0;
+  left: 2rem;
+  position: relative;
+}
+
+/* لینک‌ها وسط */
+.nav-ween li a {
+  text-decoration: none;
+  color: var(--color4);
+  padding: 0.5rem 1rem;
+}
+
+.nav-ween li a:hover {
+  color: var(--color1);
+  font-size: 1.1rem;
+  transition: font-size 0.3s ease;
+}
+
+/* قسمت راست */
+.nav-rihgt {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  /* حذف position:absolute و top */
+}
+
+.nav-rihgt ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-rihgt li a {
+  text-decoration: none;
+  color: var(--color2);
+  padding: 0.5rem 1rem;
+}
+
+.nav-rihgt li a:hover {
+  color: var(--color3);
+  font-size: 1.2rem;
+  transition: font-size 0.3s linear;
+}
+
+button {
+  width: 4.3rem;
+  height: 1.8rem;
+  color: var(--color1);
+  background: none;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  text-transform: uppercase;
+  font-weight: 300;
+  text-shadow: none;
+  cursor: pointer;
+  border: 1px solid var(--color2);
+  transition: 0.5s ease;
+  -webkit-transition: 0.5s ease;
+  -moz-transition: 0.5s ease;
+  -ms-transition: 0.5s ease;
+  -o-transition: 0.5s ease;
+  box-shadow: 0 0 2px var(--color1), 0 0 5px var(--color1),
+    0 0 10px var(--color1), 0 0 15px var(--color1);
+  font-weight: normal;
+}
+
+button:hover {
+  color: #000000;
+  background: var(--color1);
+  border: 1px solid var(--color3);
+  text-shadow: 0 0 5px var(--color3) 0 0 10px var(--color3) 0 0 20px
+    var(--color3);
+  box-shadow: 0 0 2px var(--color3) 0 0 5px var(--color3) 0 0 10px var(--color3)
+    0 0 20px var(--color3);
+  font-weight: 500;
+}
+
+.btn-top {
+  margin: 4rem;
+}
+
+.btn-matn {
+  width: 11.8rem;
+  height: 1.8rem;
+  border: 2px solid var(--color2);
+  border-radius: 30px;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  margin: auto;
+  font-size: 12px;
+  color: var(--color3);
+}
+
+.matn-a {
+  width: 18px;
+  height: 18px;
+  background-color: var(--color1);
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  margin-right: 28px;
+}
+
+.matn-1 {
+  align-items: center;
+  text-align: center;
+  color: var(--color3);
+  margin-top: -2.4rem;
+}
+
+.matn-2 {
+  align-items: center;
+  text-align: center;
+  color: var(--color4);
+  margin-top: 1.5rem;
+}
+
+.btn2-top {
+  width: 9rem;
+  height: 2.5rem;
+  color: var(--color1);
+  background: none;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  text-transform: uppercase;
+  font-weight: 300;
+  text-shadow: none;
+  cursor: pointer;
+  border: 1px solid var(--color2);
+  transition: 0.5s ease;
+  -webkit-transition: 0.5s ease;
+  -moz-transition: 0.5s ease;
+  -ms-transition: 0.5s ease;
+  -o-transition: 0.5s ease;
+  box-shadow: 0 0 2px var(--color1), 0 0 5px var(--color1),
+    0 0 7px var(--color1), 0 0 10px var(--color1);
+  font-weight: normal;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  top: 2.5rem;
+  left: 40%;
+}
+
+.btn3-top {
+  width: 9rem;
+  height: 2.5rem;
+  color: var(--color3);
+  background: none;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  text-transform: uppercase;
+  font-weight: 300;
+  text-shadow: none;
+  cursor: pointer;
+  border: 1px solid var(--color3);
+  transition: 0.5s ease;
+  -webkit-transition: 0.5s ease;
+  -moz-transition: 0.5s ease;
+  -ms-transition: 0.5s ease;
+  -o-transition: 0.5s ease;
+  box-shadow: 0 0 2px var(--color2), 0 0 5px var(--color2),
+    0 0 7px var(--color2), 0 0 10px var(--color2);
+  font-weight: normal;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  top: 0;
+  left: 52%;
+}
+
+.btn3-top:hover {
+  color: #000000;
+  background: var(--color3);
+  border: 1px solid var(--color2);
+  text-shadow: 0 0 5px var(--color3) 0 0 10px var(--color3) 0 0 20px
+    var(--color3);
+  box-shadow: 0 0 2px var(--color3) 0 0 5px var(--color3) 0 0 10px var(--color3)
+    0 0 20px var(--color3);
+  font-weight: 500;
+}
+
+.box1 {
+  width: 74rem;
+  height: 29rem;
+  background-color: var(--color5);
+  display: flex;
+  /*align-items: center;
+    justify-content: center;
+    */
+  margin: 6rem auto 0 auto;
+  border-radius: 30px;
+  border: 1px solid var(--color1);
+  position: relative;
+  border-radius: 25px;
+  flex-wrap: wrap;
+  /*ریسپانسیو*/
+  justify-content: flex-start;
+  align-items: flex-start;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+}
+
+.matn3-box1 h2 {
+  font-size: 25px;
+  color: var(--color3);
+  left: 3rem;
+  margin-top: 6rem;
+  margin-left: 5rem;
+}
+
+.matn3-box1 p {
+  font-size: 15px;
+  color: var(--color4);
+  left: 3rem;
+  margin-top: 0rem;
+  margin-left: 5rem;
+}
+
+.box1-1 img {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  right: 7px;
+  position: relative;
+}
+
+.box1-1 {
+  font-size: 10px;
+  color: var(--color3);
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  width: 5rem;
+  height: 2rem;
+  background-color: var(--color2);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  padding: 10px;
+}
+
+.box1-2 {
+  top: 1rem;
+  width: 36rem;
+  height: 2rem;
+  background-color: var(--color2);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  margin-bottom: 22rem;
+  position: relative;
+  right: 11rem;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.box1-2 .nav2 {
+  list-style: none;
+  color: var(--color4);
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  gap: 2.3rem;
+  padding: 0;
+  margin: 0;
+}
+
+.nav2 :hover {
+  color: #4ecca3;
+  cursor: pointer;
+  font-weight: 500;
+  transition: font-size 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+  font-size: 1.1rem;
+  -webkit-transition: font-size 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -moz-transition: font-size 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -ms-transition: font-size 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -o-transition: font-size 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.box1-3 {
+  top: 1rem;
+  width: 7rem;
+  height: 2rem;
+  background-color: var(--color2);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  margin-bottom: 22rem;
+  position: relative;
+  right: 6rem;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.icons {
+  display: flex;
+  gap: 1.3rem;
+  /* فاصله بین آیکون‌ها */
+  align-items: center;
+  /* وسط چین عمودی */
+}
+
+.icons i {
+  font-size: 1.2rem;
+  display: inline-flex;
+  /* مهم برای حفظ شکل */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color4);
+  transition: color 0.3s, transform 0.3s;
+}
+
+.box1-4 {
+  top: 1rem;
+  display: flex;
+  gap: 1.3rem;
+  align-items: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--color2);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  margin-bottom: 22rem;
+  position: relative;
+  right: 5.6rem;
+  justify-content: center;
+}
+
+.box1-4 i {
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color4);
+  transition: color 0.3s, transform 0.3s;
+}
+
+.box1-4 i:hover {
+  color: #4ecca3;
+  transition: all 0.5s ease;
+  -webkit-transition: all 0.5s ease;
+  -moz-transition: all 0.5s ease;
+  -ms-transition: all 0.5s ease;
+  -o-transition: all 0.5s ease;
+  font-size: 2rem;
+}
+
+.box1-5 {
+  top: 1rem;
+  margin-bottom: 22rem;
+  display: flex;
+  align-items: center;
+  width: 7rem;
+  height: 2rem;
+  background-color: var(--color2);
+  border-radius: 20px;
+  position: absolute;
+  right: 1rem;
+  justify-content: center;
+}
+
+.matn1-5 {
+  color: var(--color4);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.matn1-5:hover {
+  color: #4ecca3;
+  font-size: 15px;
+  transition: all 0.5s ease-in-out;
+  -webkit-transition: all 0.5s ease-in-out;
+  -moz-transition: all 0.5s ease-in-out;
+  -ms-transition: all 0.5s ease-in-out;
+  -o-transition: all 0.5s ease-in-out;
+}
+
+.box1-6 {
+  top: 4.5rem;
+  width: 2.2rem;
+  height: 6rem;
+  background-color: #526d82;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  display: flex;
+  left: 2rem;
+  position: absolute;
+  margin-bottom: 11rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.icone1-6 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  height: 100%;
+  color: var(--color4);
+}
+
+.icone1-6 i:hover {
+  color: #4ecca3;
+  cursor: pointer;
+  font-weight: 500;
+  transition: font-size 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.box1-7 {
+  top: 3rem;
+  width: 2.2rem;
+  height: 15rem;
+  background-color: #526d82;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  display: flex;
+  left: 2rem;
+  position: absolute;
+  margin-top: 10rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.box1-7 span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--color4);
+}
+
+.box1-7 span:hover {
+  color: #4ecca3;
+  cursor: pointer;
+  font-weight: 500;
+  transition: font-size 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.box1-8 {
+  width: 22rem;
+  height: 18rem;
+  background-color: var(--color6);
+  bottom: 14rem;
+  display: flex;
+  position: relative;
+  left: 5.3rem;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  border: 1px solid #4ecca3;
+  gap: 1rem;
+}
+
+.box1-9 {
+  width: 22rem;
+  height: 18rem;
+  background-color: var(--color6);
+  position: absolute;
+  bottom: 1rem;
+  display: grid;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  border: 1px solid #4ecca3;
+  left: 28.3rem;
+  grid-template-columns: 1fr 1fr;
+  /* دو ستون */
+  grid-template-rows: 1fr 1fr;
+  /* دو ردیف */
+}
+
+.box1-10 {
+  width: 22rem;
+  height: 18rem;
+  background-color: var(--color6);
+  position: absolute;
+  bottom: 1rem;
+  display: flex;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  border: 1px solid #4ecca3;
+  left: 51.3rem;
+  gap: 1rem;
+}
+
+.top1-8 h4 {
+  font-size: 17px;
+  color: var(--color4);
+  font-weight: lighter;
+  padding: 1rem;
+}
+
+.btn1-8 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* فاصله بین پرچم و متن */
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  width: 6rem;
+  height: 1.5rem;
+  background-color: #22222299;
+  border: 1px solid var(--color4);
+  position: relative;
+  margin-left: 15rem;
+  bottom: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  color: #9db2bf;
+  cursor: pointer;
+}
+
+.btn1-8 img {
+  width: 20px;
+  height: auto;
+}
+
+.balanc1-8 {
+  font-size: 25px;
+  color: #9db2bf;
+  display: flex;
+  position: relative;
+  top: 2.6rem;
+  right: 21rem;
+}
+
+.dropdown {
+  position: relative;
+  /* خیلی مهم: محتوای dropdown نسبت به همین والد موقعیت می‌گیره */
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 15rem;
+  background-color: var(--color5);
+  min-width: 100px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.dropdown-content a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  text-decoration: none;
+  color: var(--color3);
+}
+
+.dropdown-content a:hover {
+  background-color: var(--color1);
+  color: black;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.show {
+  display: block;
+}
+
+.balance11-8 {
+  display: flex;
+  justify-content: flex-start;
+  /* متن از چپ شروع بشه */
+  align-items: center;
+  /* وسط عمودی */
+  white-space: nowrap;
+  /* متن روی یک خط */
+  color: var(--color4);
+  font-size: 13px;
+  right: 30rem;
+  /* فاصله از چپ */
+  position: relative;
+  margin-bottom: 7rem;
+}
+
+.price-box {
+  width: 25px;
+  height: 15px;
+  border: 1px solid green;
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  -webkit-border-radius: 2px;
+  -moz-border-radius: 2px;
+  -ms-border-radius: 2px;
+  -o-border-radius: 2px;
+  background-color: rgba(0, 81, 54, 0.666);
+  right: 30rem;
+  position: relative;
+  top: 5rem;
+}
+
+.price-up {
+  color: var(--color1);
+}
+
+/* استایل لودینگ */
+#loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #1e293b;
+  /* بک‌گراند تیره */
+  color: var(--color1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 9999;
+}
+
+.btn-sell1-8 {
+  width: 8rem;
+  height: 2rem;
+  background-color: aliceblue;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  border-radius: 2rem;
+  -webkit-border-radius: 2rem;
+  -moz-border-radius: 2rem;
+  -ms-border-radius: 2rem;
+  -o-border-radius: 2rem;
+  top: 7rem;
+  right: 37rem;
+  font-size: 20px;
+  gap: 10px;
+}
+
+.btn-buy1-8 {
+  width: 8rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  top: 5rem;
+  font-size: 20px;
+  background-color: var(--color7);
+  right: 28rem;
+  border-radius: 2rem;
+  color: aliceblue;
+  gap: 10px;
+}
+
+.btn-sell1-8:hover {
+  background-color: #4ecca3;
+  transition: 0.5s linear;
+  -webkit-transition: 0.5s linear;
+  -moz-transition: 0.5s linear;
+  -ms-transition: 0.5s linear;
+  -o-transition: 0.5s linear;
+}
+
+.btn-buy1-8:hover {
+  background-color: #4ecca3;
+  transition: 0.5s linear;
+  -webkit-transition: 0.5s linear;
+  -moz-transition: 0.5s linear;
+  -ms-transition: 0.5s linear;
+  -o-transition: 0.5s linear;
+}
+
+.box1-1-8 {
+  width: 21rem;
+  height: 7rem;
+  background-color: var(--color7);
+  position: absolute;
+  /* والد اصلی */
+  display: flex;
+  /* محتوا عمودی */
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  border: 1px solid var(--color3);
+  gap: 10px;
+  margin-top: 10.5rem;
+  right: 0.5rem;
+}
+
+.box1-1-8 p {
+  font-size: 10px;
+  color: aliceblue;
+  font-weight: 100;
+  white-space: nowrap;
+  margin: 0;
+  bottom: 3rem;
+  position: relative;
+  left: 11.5rem;
+}
+
+/* باکس‌های کوچک */
+.box11-1-8 {
+  width: 6.5rem;
+  height: 5.5rem;
+  background-color: var(--color5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: black;
+  position: absolute;
+  left: 5px;
+  bottom: 0.3rem;
+}
+
+.box12-1-8 {
+  width: 6.5rem;
+  height: 5.5rem;
+  background-color: var(--color5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: black;
+  position: absolute;
+  bottom: 0.3rem;
+  left: 7.2rem;
+}
+
+.box13-1-8 {
+  width: 6.5rem;
+  height: 5.5rem;
+  background-color: var(--color5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: black;
+  position: absolute;
+  bottom: 0.3rem;
+  right: 5px;
+}
+
+.fi {
+  font-size: 22px;
+  margin-right: 0.3rem;
+  z-index: 100;
+  right: 5px;
+  bottom: 1.5rem;
+  border-radius: 60%;
+  -webkit-border-radius: 60%;
+  -moz-border-radius: 60%;
+  -ms-border-radius: 60%;
+  -o-border-radius: 60%;
+}
+
+.flag {
+  font-size: 12px;
+  display: flex;
+  position: relative;
+  margin-bottom: 2.7rem;
+  color: aliceblue;
+  font-style: normal;
+  font-weight: 200;
+  right: 5px;
+}
+
+.menu-flag {
+  font-size: 20px;
+  color: aliceblue;
+  display: flex;
+  position: relative;
+  left: 1rem;
+  bottom: 24px;
+  cursor: pointer;
+}
+
+.matn1-1-8 {
+  white-space: nowrap;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  top: 20px;
+  position: relative;
+  right: 12.5rem;
+  color: var(--color4);
+  font-weight: 100;
+  font-size: 12px;
+}
+
+.b1-1-8 {
+  white-space: nowrap;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  top: 5px;
+  position: relative;
+  left: 6rem;
+  font-size: 14px;
+  color: var(--color3);
+  font-weight: 100;
+}
+
+.price1-1-8 {
+  width: 20px;
+  height: 12px;
+  border: 1px solid rgba(81, 0, 0, 0.666);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  -webkit-border-radius: 2px;
+  -moz-border-radius: 2px;
+  -ms-border-radius: 2px;
+  -o-border-radius: 2px;
+  background-color: rgba(81, 0, 0, 0.666);
+  position: relative;
+  color: red;
+}
+
+.price11-1-8 {
+  display: flex;
+  position: absolute;
+  gap: 5.5rem;
+  margin-top: 4.7rem;
+  left: 50px;
+  z-index: 100;
+}
+
+.box11-9,
+.box12-9,
+.box13-9,
+.box14-9 {
+  background: var(--color7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 15px;
+  width: 10rem;
+  height: 8rem;
+  color: var(--color3);
+  left: 7px;
+  position: relative;
+  top: 7px;
+}
+
+.box11-9:hover,
+.box12-9:hover,
+.box13-9:hover,
+.box14-9:hover {
+  background-color: var(--color1);
+  color: #000000;
+  transition: all 0.4s linear;
+  -webkit-transition: all 0.6s linear;
+  -moz-transition: all 0.4s linear;
+  -ms-transition: all 0.4s linear;
+  -o-transition: all 0.4s linear;
+}
+
+.box11-9 p {
+  font-size: 14px;
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  margin-bottom: 5rem;
+  left: 2.3rem;
+  white-space: nowrap;
+}
+
+.box11-9 span {
+  font-size: 24px;
+  /* یا اندازه دلخواه */
+  color: #000000;
+  /* رنگ ایکون */
+  display: flex;
+  position: relative;
+  bottom: 2.5rem;
+  right: 3rem;
+  z-index: 100;
+}
+
+.box11-9 h2 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  right: 2.7rem;
+  top: 20px;
+}
+
+.box11-9 h5 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  white-space: nowrap;
+  top: 3rem;
+  right: 4rem;
+}
+
+.price11-9 {
+  width: 20px;
+  height: 12px;
+  border: 1px solid rgba(242, 242, 242, 0.877);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem;
+  position: absolute;
+  color: var(--color1);
+  background-color: #dfdfdf77;
+  top: 6.6rem;
+  right: 8rem;
+}
+
+.price11-9 span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  right: 0;
+  top: 0;
+}
+
+.box12-9 p {
+  font-size: 14px;
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  margin-bottom: 5rem;
+  white-space: nowrap;
+  left: 2.5rem;
+  top: 2px;
+}
+
+.box12-9 span {
+  font-size: 24px;
+  /* یا اندازه دلخواه */
+  color: #000000;
+  /* رنگ ایکون */
+  display: flex;
+  position: relative;
+  z-index: 100;
+  right: 3.1rem;
+  margin-bottom: 4.8rem;
+}
+
+.box12-9 h5 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  right: 7px;
+  top: 3.1rem;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.box12-9 h2 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  right: 6.2rem;
+  top: 20px;
+}
+
+.price12-9 {
+  width: 20px;
+  height: 12px;
+  border: 1px solid rgba(8, 211, 126, 0.77);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem;
+  position: absolute;
+  color: var(--color1);
+  background-color: #46ffa677;
+  top: 6.6rem;
+  right: 8rem;
+}
+
+.price12-9 span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #64cdb6;
+  right: 0;
+  top: 38px;
+}
+
+.box13-9 p {
+  font-size: 14px;
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  margin-bottom: 5rem;
+  white-space: nowrap;
+  left: 3rem;
+}
+
+.box13-9 h5 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  left: 7px;
+  top: 3.1rem;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.box13-9 h2 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  right: 5.2rem;
+  top: 20px;
+}
+
+.price13-9 {
+  width: 20px;
+  height: 12px;
+  border: 1px solid rgba(211, 8, 8, 0.77);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem;
+  position: absolute;
+  color: var(--color1);
+  background-color: #8b151577;
+  top: 6.6rem;
+  right: 8rem;
+}
+
+.price13-9 span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f53d29;
+  right: 3.5rem;
+  top: 38px;
+}
+
+.paid span {
+  font-size: 24px;
+  /* یا اندازه دلخواه */
+  color: #000000;
+  /* رنگ ایکون */
+  display: flex;
+  position: relative;
+  z-index: 100;
+  right: 3.1rem;
+  margin-bottom: 4.8rem;
+}
+
+.box14-9 p {
+  font-size: 14px;
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  margin-bottom: 5rem;
+  white-space: nowrap;
+  left: 3rem;
+}
+
+.box14-9 h2 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  right: 2.5rem;
+  top: 20px;
+}
+
+.box14-9 h5 {
+  font-weight: 100;
+  display: flex;
+  position: relative;
+  right: 4.5rem;
+  top: 3.1rem;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.price14-9 {
+  width: 20px;
+  height: 12px;
+  border: 1px solid rgba(8, 211, 126, 0.77);
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem;
+  position: absolute;
+  color: var(--color1);
+  background-color: #46ffa677;
+  top: 6.6rem;
+  right: 8rem;
+}
+
+.storage span {
+  font-size: 24px;
+  /* یا اندازه دلخواه */
+  color: #000000;
+  /* رنگ ایکون */
+  display: flex;
+  position: relative;
+  z-index: 100;
+  right: 3.1rem;
+  margin-bottom: 4.8rem;
+}
+
+.box-income {
+  background: var(--color6);
+  padding: 20px;
+  border-radius: 20px;
+  color: white;
+  width: 420px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.box-income h3 {
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  color: var(--color3);
+}
+
+.down-box1-matn {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color3);
+  top: 8rem;
+  font-size: 25px;
+  left: 6%;
+  position: relative;
+}
+
+.up-box2-matn h3 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color3);
+  top: 0rem;
+  left: 80%;
+  position: relative;
+  font-size: 30px;
+  margin: 12px;
+}
+
+.up-box2-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color2);
+  top: 0rem;
+  left: 80%;
+  position: relative;
+  font-size: 15px;
+  text-align: center;
+  gap: 5px;
+  line-height: 1.5;
+}
+
+.box2 {
+  height: 18rem;
+  width: 36rem;
+  background-color: var(--color5);
+  border-radius: 25px;
+  -webkit-border-radius: 25px;
+  -moz-border-radius: 25px;
+  -ms-border-radius: 25px;
+  -o-border-radius: 25px;
+  border: 1px solid var(--color1);
+  top: 30%;
+  right: 40%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.box2-2 {
+  flex: 2;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.box2-2scroll {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  animation: scroll-loop 10s linear infinite;
+  position: relative;
+  top: 20px;
+}
+
+.box2-matn p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 100;
+  color: var(--color3);
+  font-size: 12px;
+  top: 20px;
+  right: 7rem;
+  position: relative;
+}
+
+.box2-matn h3 {
+  display: flex;
+  font-weight: 500;
+  color: var(--color4);
+  top: 10px;
+  left: 15px;
+  position: relative;
+}
+
+.box2-22 {
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--color7);
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+@keyframes scroll-loop {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/*down*/
+.box2-3 {
+  flex: none;
+  height: 6rem;
+  width: 100%;
+  overflow: hidden;
+  /* خیلی مهم */
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  /* چسبیدن به پایین باکس مادر */
+}
+
+.box2-3scroll {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  animation: scroll-left 10s linear infinite;
+  position: relative;
+  bottom: 8px;
+}
+
+.box2-23 {
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--color7);
+  border-radius: 10px;
+}
+
+/* انیمیشن چپ → راست بی‌نهایت */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.box2-mid {
+  width: 5rem;
+  height: 5rem;
+  background-color: var(--color3);
+  border-radius: 15px;
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -ms-border-radius: 15px;
+  -o-border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  left: 40%;
+  position: absolute;
+  z-index: 100;
+  transition: all 0.5s linear;
+  box-shadow: 5px 5px 50px var(--color2), 0 0 50px var(--color2),
+    0 0 50px var(--color2), 0 0 50px var(--color2);
+  -webkit-transition: all 0.5s linear;
+  -moz-transition: all 0.5s linear;
+  -ms-transition: all 0.5s linear;
+  -o-transition: all 0.5s linear;
+}
+
+.box2-mid:hover {
+  color: #000000;
+  background-color: #64cdb6;
+  transition: all 0.5s linear;
+  -webkit-transition: all 0.5s linear;
+  -moz-transition: all 0.5s linear;
+  -ms-transition: all 0.5s linear;
+  -o-transition: all 0.5s linear;
+}
+
+.box3 {
+  height: 18rem;
+  width: 36rem;
+  background-color: var(--color5);
+  border-radius: 25px;
+  -webkit-border-radius: 25px;
+  -moz-border-radius: 25px;
+  -ms-border-radius: 25px;
+  -o-border-radius: 25px;
+  border: 1px solid var(--color1);
+  bottom: 33%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 5px;
+  left: 50%;
+}
+
+.box3 h3 {
+  display: flex;
+  font-weight: 500;
+  color: var(--color4);
+  top: 10px;
+  left: 15px;
+  position: relative;
+}
+
+.box3 p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 100;
+  color: var(--color3);
+  font-size: 12px;
+  top: 15px;
+  right: 9.5rem;
+  position: relative;
+}
+
+.box3-dayere {
+  width: 8rem;
+  height: 8rem;
+  background-color: #526d82;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  display: flex;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  top: 41%;
+  left: 38%;
+  overflow: visible;
+  box-shadow: 5px 5px 40px var(--color2), 0 0 40px var(--color1),
+    0 0 40px var(--color3), 0 0 40px var(--color4);
+}
+
+/* نیم‌حلقه‌ها */
+.half-circle {
+  width: 9rem;
+  height: 9rem;
+  border: 3px solid #4ecca3;
+  border-radius: 50%;
+  position: absolute;
+  top: 63%;
+  left: 49%;
+  transform: translate(-50%, -50%);
+  border-left-color: transparent;
+  /* فقط نیمه راست پر رنگ */
+  border-bottom-color: transparent;
+  animation: rotate 2s linear infinite;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.half-circle.right {
+  border-left-color: var(--color1);
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: var(--color1);
+  /* فاصله از نیمه اول */
+  animation-delay: 1s;
+}
+
+@keyframes rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.box3-2dayere {
+  width: 6.5rem;
+  height: 6.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.box3-2dayere span {
+  font-size: 3rem;
+  color: var(--color5);
+  display: inline-block;
+  transition: transform 0.5s ease, color 0.5s ease;
+  /* فقط transform و color */
+  transform: scale(1);
+  /* شروع اندازه معمولی */
+}
+
+.box3-dayere,
+.karbar1,
+.karbar2,
+.karbar3,
+.karbar4 {
+  z-index: 2;
+  /* روی خطوط */
+}
+
+.karbar1,
+.karbar2,
+.karbar3,
+.karbar4 {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  position: absolute;
+  /* مهم برای ثابت بودن */
+}
+
+/* موقعیت دقیق دایره‌ها */
+.karbar1 {
+  top: 6.5rem;
+  left: 3%;
+  background-color: rgba(149, 220, 43, 0.7);
+  align-items: center;
+  justify-content: center;
+}
+
+.karbar1 span {
+  color: #000000;
+  font-size: 40px;
+  left: 4px;
+  top: 2px;
+  position: relative;
+}
+
+.karbar2 {
+  top: 6.5rem;
+  right: 3%;
+  background-color: rgba(238, 59, 59, 0.7);
+}
+
+.karbar2 span {
+  color: #000000;
+  font-size: 40px;
+  left: 4px;
+  top: 2px;
+  position: relative;
+}
+
+.karbar3 {
+  bottom: 1rem;
+  left: 3%;
+  background-color: rgba(63, 193, 240, 0.7);
+}
+
+.karbar3 span {
+  color: #000000;
+  font-size: 40px;
+  left: 4px;
+  top: 2px;
+  position: relative;
+}
+
+.karbar4 {
+  bottom: 1rem;
+  right: 3%;
+  background-color: rgba(250, 250, 80, 0.7);
+}
+
+.karbar4 span {
+  color: #000000;
+  font-size: 40px;
+  left: 4px;
+  top: 2px;
+  position: relative;
+}
+
+.lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  /* تا روی کاربر کلیک امکان پذیر باشه */
+}
+
+.box4 {
+  width: 30rem;
+  height: 18rem;
+  background-color: var(--color5);
+  z-index: 10;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  top: 32%;
+  border: 1px solid var(--color1);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  overflow: hidden;
+  left: 9%;
+}
+
+/*hover*/
+
+/*hover*/
+
+.box4 h3 {
+  display: flex;
+  font-weight: 500;
+  color: var(--color4);
+  bottom: 7.5rem;
+  left: 16.5rem;
+  position: relative;
+  white-space: nowrap;
+}
+
+.box4 p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 100;
+  color: var(--color3);
+  font-size: 12px;
+  bottom: 5.5rem;
+  left: 75px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.box4-karbar1,
+.box4-karbar2,
+.box4-karbar3 {
+  width: 28rem;
+  height: 3.5rem;
+  background-color: var(--color6);
+  border: 1px solid var(--color2);
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  top: 35px;
+  right: 15.2rem;
+  margin: 14px;
+  box-shadow: 0px 0px 10px var(--color2), 0 0 10px var(--color2),
+    0 0 10px var(--color2), inset 0px 0px 10px 0px var(--color2);
+}
+
+.name-karbar {
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  color: var(--color3);
+  top: 0.5rem;
+  left: 4rem;
+}
+
+.email-karbar {
+  display: flex;
+  position: relative;
+  font-size: 13px;
+  color: var(--color4);
+  top: 1rem;
+  left: 4rem;
+}
+
+.bottom-circles {
+  top: 2.3rem;
+  right: 10rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  gap: 30px;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  background-color: #15c4cd;
+  /* rgba مشکل سازه */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: background-color 0.5s linear, color 0.5s linear;
+  /* فقط property تغییر یافته */
+}
+
+.circle:hover {
+  background-color: #1c1d1c;
+  color: #000000;
+  transform: scale(1.1);
+  -webkit-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  -o-transform: scale(1.1);
+}
+
+.box4-karbar button {
+  width: 5rem;
+  height: 2rem;
+  background-color: var(--color6);
+  border: 2px solid var(--color1);
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0px 0px 7px var(--color1), 0 0 7px var(--color1),
+    0 0 7px var(--color1), inset 0px 0px 7px 0px var(--color1);
+  bottom: 25px;
+  left: 22rem;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  font-size: 10px;
+  font-weight: 300;
+}
+
+.box4-karbar button:hover {
+  background-color: #4ecca3;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s linear;
+  -webkit-transition: all 0.3s linear;
+  -moz-transition: all 0.3s linear;
+  -ms-transition: all 0.3s linear;
+  -o-transition: all 0.3s linear;
+  border: 2px solid var(--color1);
+}
+
+.box5 {
+  width: 42rem;
+  height: 18rem;
+  background-color: var(--color5);
+  position: relative;
+  display: flex;
+  bottom: 30%;
+  left: 0rem;
+  border: 1px solid var(--color1);
+  border-radius: 25px;
+  -webkit-border-radius: 25px;
+  -moz-border-radius: 25px;
+  -ms-border-radius: 25px;
+  -o-border-radius: 25px;
+}
+
+.box5-chart {
+  width: 41rem;
+  height: 12rem;
+  background: var(--color6);
+  border-radius: 15px;
+  padding: 1rem;
+  margin: 2rem;
+  bottom: 80%;
+  position: relative;
+  left: -2%;
+  border: 2px solid var(--color4);
+  box-shadow: 0px 0px 10px var(--color2), 0 0 10px var(--color2),
+    0 0 10px var(--color2), inset 0px 0px 10px 0px var(--color2);
+}
+
+#profitLossChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.box5 h3 {
+  display: flex;
+  font-weight: 500;
+  color: var(--color4);
+  top: 12px;
+  left: 20px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.box5 p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 100;
+  color: var(--color3);
+  font-size: 12px;
+  bottom: 5.5rem;
+  right: 12rem;
+  position: relative;
+  white-space: nowrap;
+}
+
+.box6-up h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  right: 19rem;
+  font-weight: 200;
+}
+.box6 {
+  position: relative;
+  bottom: 50%;
+}
+
+.box61:hover,
+.box62:hover,
+.box63:hover,
+.box64:hover,
+.box65:hover,
+.box66:hover {
+  backdrop-filter: blur(10px);
+  transform: scale(1.05);
+  box-shadow: inset 0px 0px 20px 5px var(--color1),
+    inset 0 0 20px 5px var(--color1), inset 0 0 20px 5px var(--color1),
+    inset 0px 0px 10px 0px var(--color1);
+  transition: all 0.5s cubic-bezier(0.71, -0.2, 0.15, 1.01);
+  -webkit-transition: all 0.5s cubic-bezier(0.71, -0.2, 0.15, 1.01);
+  -moz-transition: all 0.5s cubic-bezier(0.71, -0.2, 0.15, 1.01);
+  -ms-transition: all 0.5s cubic-bezier(0.71, -0.2, 0.15, 1.01);
+  -o-transition: all 0.5s cubic-bezier(0.71, -0.2, 0.15, 1.01);
+}
+
+.box61 {
+  width: 23rem;
+  height: 13rem;
+  background-color: var(--color6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  top: 7rem;
+  position: relative;
+  left: 0rem;
+  box-shadow: inset 0px 0px 20px 5px var(--color2),
+    inset 0 0 20px 5px var(--color2), inset 0 0 20px 5px var(--color2),
+    inset 0px 0px 10px 0px var(--color2);
+  transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -webkit-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -moz-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -ms-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -o-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  right: 7rem;
+}
+
+.box61-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*یاabsoluteاگرمیخوایجابه‌جابشه*/
+  bottom: 3rem;
+  /*فقطباpositionصحیحکارمی‌کند*/
+  color: #ffffffaf;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  box-shadow: inset 0px 0px 3px 3px var(--color6);
+  right: 7rem;
+}
+
+.box61-matn h4 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  font-weight: 200;
+  top: 1rem;
+  left: 1rem;
+  color: var(--color3);
+}
+
+.box61-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  font-weight: 100;
+  left: 1rem;
+  top: 2rem;
+  color: var(--color4);
+}
+
+.box62 {
+  width: 23rem;
+  height: 13rem;
+  background-color: var(--color6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  bottom: 6rem;
+  position: relative;
+  left: 25.5rem;
+  box-shadow: inset 0px 0px 20px 5px var(--color2),
+    inset 0 0 20px 5px var(--color2), inset 0 0 20px 5px var(--color2),
+    inset 0px 0px 10px 0px var(--color2);
+  transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -webkit-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -moz-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -ms-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -o-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+.box62-matn h4 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  font-weight: 200;
+  top: 1.5rem;
+  left: 1rem;
+  color: var(--color3);
+}
+
+.box62-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  font-weight: 100;
+  left: 1rem;
+  top: 2.5rem;
+  color: var(--color4);
+}
+
+.box63 {
+  width: 23rem;
+  height: 13rem;
+  background-color: var(--color6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  bottom: 19rem;
+  position: relative;
+  left: 51rem;
+  box-shadow: inset 0px 0px 20px 5px var(--color2),
+    inset 0 0 20px 5px var(--color2), inset 0 0 20px 5px var(--color2),
+    inset 0px 0px 10px 0px var(--color2);
+  transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -webkit-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -moz-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -ms-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -o-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+.box63-matn h4 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  font-weight: 200;
+  top: 1.5rem;
+  left: 1rem;
+  color: var(--color3);
+}
+
+.box63-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  font-weight: 100;
+  left: 1rem;
+  top: 2.5rem;
+  color: var(--color4);
+}
+
+.box64 {
+  width: 23rem;
+  height: 13rem;
+  background-color: var(--color6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  bottom: 17rem;
+  position: relative;
+  left: 0rem;
+  box-shadow: inset 0px 0px 20px 5px var(--color2),
+    inset 0 0 20px 5px var(--color2), inset 0 0 20px 5px var(--color2),
+    inset 0px 0px 10px 0px var(--color2);
+  transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -webkit-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -moz-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -ms-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -o-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+.box64-matn h4 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  font-weight: 200;
+  top: 1.5rem;
+  left: 1rem;
+  color: var(--color3);
+}
+
+.box64-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  font-weight: 100;
+  left: 1rem;
+  top: 2.5rem;
+  color: var(--color4);
+}
+
+.box65 {
+  width: 23rem;
+  height: 13rem;
+  background-color: var(--color6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  bottom: 30rem;
+  position: relative;
+  left: 25.5rem;
+  box-shadow: inset 0px 0px 20px 5px var(--color2),
+    inset 0 0 20px 5px var(--color2), inset 0 0 20px 5px var(--color2),
+    inset 0px 0px 10px 0px var(--color2);
+  transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -webkit-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -moz-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -ms-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -o-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+.box65-matn h4 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  font-weight: 200;
+  top: 1.5rem;
+  left: 1rem;
+  color: var(--color3);
+}
+
+.box65-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  font-weight: 100;
+  left: 1rem;
+  top: 2.5rem;
+  color: var(--color4);
+}
+
+.box66 {
+  width: 23rem;
+  height: 13rem;
+  background-color: var(--color6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  bottom: 43rem;
+  position: relative;
+  left: 51rem;
+  box-shadow: inset 0px 0px 20px 5px var(--color2),
+    inset 0 0 20px 5px var(--color2), inset 0 0 20px 5px var(--color2),
+    inset 0px 0px 10px 0px var(--color2);
+  transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -webkit-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -moz-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -ms-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  -o-transition: all 0.5s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+.box66-matn h4 {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 17px;
+  font-weight: 200;
+  top: 1.5rem;
+  left: 1rem;
+  color: var(--color3);
+}
+
+.box66-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  position: relative;
+  font-size: 12px;
+  font-weight: 100;
+  left: 1rem;
+  top: 2.5rem;
+  color: var(--color4);
+}
+
+.box62-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*یاabsoluteاگرمیخوایجابه‌جابشه*/
+  bottom: 3rem;
+  /*فقطباpositionصحیحکارمی‌کند*/
+  color: #ffffffaf;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  box-shadow: inset 0px 0px 3px 3px var(--color6);
+  right: 10rem;
+}
+
+.box63-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*یاabsoluteاگرمیخوایجابه‌جابشه*/
+  bottom: 3rem;
+  /*فقطباpositionصحیحکارمی‌کند*/
+  color: #ffffffaf;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  box-shadow: inset 0px 0px 3px 3px var(--color6);
+  right: 10rem;
+}
+
+.box64-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*یاabsoluteاگرمیخوایجابه‌جابشه*/
+  bottom: 3rem;
+  /*فقطباpositionصحیحکارمی‌کند*/
+  color: #ffffffaf;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  box-shadow: inset 0px 0px 3px 3px var(--color6);
+  right: 10rem;
+}
+
+.box65-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*یاabsoluteاگرمیخوایجابه‌جابشه*/
+  bottom: 3rem;
+  /*فقطباpositionصحیحکارمی‌کند*/
+  color: #ffffffaf;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  box-shadow: inset 0px 0px 3px 3px var(--color6);
+  right: 10rem;
+}
+
+.box66-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*یاabsoluteاگرمیخوایجابه‌جابشه*/
+  bottom: 3rem;
+  /*فقطباpositionصحیحکارمی‌کند*/
+  color: #ffffffaf;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  box-shadow: inset 0px 0px 3px 3px var(--color6);
+  right: 7.7rem;
+}
+
+.box7-up-matn {
+  position: relative;
+  top: 90%;
+  left: 0%;
+}
+
+.box7-up-matn h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 51%;
+  left: 1rem;
+  font-weight: 700;
+}
+
+.box7-up-matn p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color2);
+  top: 51%;
+  left: 1rem;
+  position: relative;
+  font-size: 15px;
+  text-align: center;
+  gap: 5px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.box7-btn {
+  width: 15rem;
+  height: 3.5rem;
+  background-color: var(--color5);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 36rem;
+  left: 31rem;
+  color: var(--color3);
+  backdrop-filter: blur(7px);
+  border: 1px solid var(--color1);
+  border-radius: 40px;
+  -webkit-border-radius: 40px;
+  -moz-border-radius: 40px;
+  -ms-border-radius: 40px;
+  -o-border-radius: 40px;
+}
+
+.box7-btn1 {
+  width: 6rem;
+  height: 3.1rem;
+  background-color: var(--color1);
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  border-radius: 30px;
+  right: 11px;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+  backdrop-filter: blur(7px);
+}
+
+.box7-btn h5 {
+  font-size: 19px;
+  position: relative;
+  display: flex;
+  right: 6px;
+}
+
+.box7-btn-p {
+  width: 4rem;
+  height: 1.2rem;
+  position: relative;
+  left: 5px;
+  border-radius: 10px;
+  background-color: var(--color1);
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  font-size: 13px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  backdrop-filter: blur(7px);
+}
+
+.box10,
+.box9,
+.box8 {
+  width: 21rem;
+  height: 25rem;
+  background-color: var(--color6);
+  position: absolute;
+  display: flex;
+  top: 145rem;
+  border: 1px solid var(--color4);
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0px 0px 30px 0px var(--color2), 0 0 0px 0px var(--color2),
+    0 0 0px 0px var(--color2), 0px 0px 0px 0px var(--color2);
+}
+
+.box9 {
+  right: 27.5rem;
+}
+
+.box10 {
+  right: 2rem;
+}
+
+.box8 h3 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: 10rem;
+  left: 7rem;
+  font-size: 30px;
+}
+
+.box8 p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color2);
+  bottom: 7rem;
+  right: 5.5rem;
+  position: relative;
+  font-size: 15px;
+  text-align: center;
+  gap: 5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.box9 h3 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  bottom: 10rem;
+  left: 7rem;
+}
+
+.box9 p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color2);
+  position: relative;
+  font-size: 15px;
+  text-align: center;
+  gap: 5px;
+  line-height: 1.5;
+  bottom: 7rem;
+  right: 4.5rem;
+  white-space: nowrap;
+}
+
+.box10 h3 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  bottom: 10rem;
+  left: 4.5rem;
+}
+
+.box10 p {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  color: var(--color2);
+  position: relative;
+  font-size: 15px;
+  text-align: center;
+  gap: 5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  bottom: 8rem;
+  right: 11rem;
+}
+
+.box8 h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  bottom: 3rem;
+  right: 22rem;
+}
+
+.box9 h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  right: 21rem;
+  bottom: 3rem;
+}
+
+.box10 h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  right: 29rem;
+  bottom: 3rem;
+}
+
+.box8-btn {
+  right: 47.5rem;
+  width: 17rem;
+  height: 3rem;
+  background-color: var(--color7);
+  padding: 1rem;
+  position: relative;
+  top: 45rem;
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  font-weight: bold;
+}
+
+.box10-btn:hover,
+.box9-btn:hover,
+.box8-btn:hover {
+  color: var(--color3);
+  transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -webkit-transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -moz-transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -ms-transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -o-transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+  background-color: var(--color1);
+  backdrop-filter: blur(10px);
+  font-size: larger;
+  box-shadow: 0px 0px 30px 0px var(--color1), 0 0 0px 0px var(--color1),
+    0 0 0px 0px var(--color2), 0px 0px 0px 0px var(--color2);
+}
+
+.box9-btn {
+  width: 17rem;
+  height: 3rem;
+  background: var(--color7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-top: 1rem;
+  color: black;
+  font-weight: bold;
+  z-index: 100;
+  bottom: 34rem;
+  position: relative;
+  left: 27.5rem;
+}
+
+.box10-btn {
+  width: 17rem;
+  height: 3rem;
+  background: var(--color7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-top: 1rem;
+  color: black;
+  font-weight: bold;
+  z-index: 100;
+  bottom: 34rem;
+  position: relative;
+  left: 36rem;
+}
+
+.box8 h6 {
+  font-size: 17px;
+  font-weight: 200;
+  color: var(--color4);
+  margin-top: 1rem;
+  /* بجای top */
+  margin-right: 0;
+  /* بجای right */
+  position: static;
+  /* ریست موقعیت */
+  z-index: 99;
+  white-space: nowrap;
+  top: 7rem;
+  position: relative;
+  right: 24rem;
+  gap: 10px;
+  display: flex;
+  /* margin: 7px; */
+  align-items: center;
+  justify-content: center;
+  line-height: 34px;
+}
+
+.box8 .check {
+  display: flex;
+  flex-direction: column;
+  /* همه بچه‌ها زیر هم */
+  gap: 10px;
+  /* فاصله بین‌شون */
+}
+
+.check span {
+  color: var(--color2);
+  z-index: 99;
+  display: flex;
+  position: relative;
+  top: 16rem;
+  right: 37.6rem;
+  flex-direction: column;
+}
+
+.box9 h6 {
+  font-size: 17px;
+  font-weight: 200;
+  color: var(--color4);
+  margin-top: 1rem;
+  /* بجای top */
+  margin-right: 0;
+  /* بجای right */
+  position: static;
+  /* ریست موقعیت */
+  z-index: 99;
+  white-space: nowrap;
+  top: 7rem;
+  position: relative;
+  right: 23rem;
+  gap: 10px;
+  display: flex;
+  /* margin: 7px; */
+  align-items: center;
+  justify-content: center;
+  line-height: 34px;
+}
+
+.box9 .check2 {
+  display: flex;
+  flex-direction: column;
+  /* همه بچه‌ها زیر هم */
+  gap: 10px;
+  /* فاصله بین‌شون */
+}
+
+.check2 span {
+  color: var(--color2);
+  z-index: 99;
+  display: flex;
+  position: relative;
+  top: 16rem;
+  right: 39.6rem;
+  flex-direction: column;
+}
+
+.box10 h6 {
+  font-size: 17px;
+  font-weight: 200;
+  color: var(--color4);
+  margin-top: 1rem;
+  /* بجای top */
+  margin-right: 0;
+  /* بجای right */
+  position: static;
+  /* ریست موقعیت */
+  z-index: 99;
+  white-space: nowrap;
+  top: 7rem;
+  position: relative;
+  right: 31rem;
+  gap: 10px;
+  display: flex;
+  /* margin: 7px; */
+  align-items: center;
+  justify-content: center;
+  line-height: 34px;
+}
+
+.box10 .check3 {
+  display: flex;
+  flex-direction: column;
+  /* همه بچه‌ها زیر هم */
+  gap: 10px;
+  /* فاصله بین‌شون */
+}
+
+.check3 span {
+  color: var(--color2);
+  z-index: 99;
+  display: flex;
+  position: relative;
+  top: 16rem;
+  right: 45rem;
+  flex-direction: column;
+}
+
+.box11-up-matn h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: 7rem;
+  right: 35rem;
+  font-weight: 500;
+  font-size: 40px;
+}
+
+.box11-up-matn p {
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  bottom: 4rem;
+  right: 33rem;
+  color: var(--color2);
+  font-size: 20px;
+}
+
+/*********/
+
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 24rem;
+}
+
+/* دکمه‌ها */
+.expand-btn {
+  background-color: var(--color6);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--color2);
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s linear;
+  overflow: hidden;
+  flex-direction: row;
+  -webkit-transition: all 0.3s linear;
+  -moz-transition: all 0.3s linear;
+  -ms-transition: all 0.3s linear;
+  -o-transition: all 0.3s linear;
+  position: relative;
+  bottom: 18rem;
+  left: 50rem;
+  white-space: nowrap;
+}
+
+/* علامت + و - */
+.expand-btn .toggle {
+  font-weight: bold;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  left: 13rem;
+  position: relative;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+}
+
+/* محتوا */
+.expand-btn .content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  margin-top: 0;
+  font-size: 14px;
+}
+
+/* وقتی باز شد */
+.expand-btn.open {
+  flex-direction: column;
+  box-shadow: 0px 0px 30px 0px var(--color4), 0 0 0px 0px var(--color4),
+    0 0 0px 0px var(--color2), 0px 0px 0px 0px var(--color2);
+}
+
+.expand-btn.open .toggle {
+  content: "-";
+}
+
+.expand-btn.open .content {
+  max-height: 200px;
+  /* ارتفاع کافی برای محتوا */
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+.box12-email h2 {
+  color: var(--color3);
+  z-index: 10;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0rem;
+  right: 23rem;
+  line-height: 1.5;
+}
+
+.email-box {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin: 1rem auto;
+  position: relative;
+  top: 0rem;
+  right: 23rem;
+}
+
+.email-box input {
+  flex: 1;
+  /* عرض بیشتر برای باکس ایمیل */
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--color2);
+  font-size: 1rem;
+  box-shadow: 0px 0px 10px 0px var(--color4), 0 0 0px 0px var(--color4),
+    0 0 0px 0px var(--color2), 0px 0px 0px 0px var(--color2);
+}
+
+.email-btn {
+  width: 4.8rem;
+  height: 2.1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color4);
+  color: rgb(18, 18, 18);
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.3s;
+  align-items: center;
+  justify-content: center;
+}
+
+.email-btn:hover {
+  background-color: #4ecca3;
+  transition: all 0.4s linear;
+  -webkit-transition: all 0.4s linear;
+  -moz-transition: all 0.4s linear;
+  -ms-transition: all 0.4s linear;
+  -o-transition: all 0.4s linear;
+  font-size: 15px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  display: flex;
+}
